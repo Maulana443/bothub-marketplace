@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - BotStore</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(145deg, #0b1120 0%, #19233c 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at 20% 30%, #1a2a4f, #0a0f1c);
+        }
+
+        .animated-bg::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(circle, rgba(59,130,246,0.2) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        .admin-wrapper {
+            max-width: 1400px;
+            margin: 100px auto 40px;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            padding: 20px 30px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(12px);
+            border-radius: 60px;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .dashboard-header h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .dashboard-header h1 i {
+            background: none;
+            -webkit-background-clip: unset;
+            color: #3b82f6;
+            margin-right: 12px;
+        }
+
+        .logout-btn {
+            background: rgba(239, 68, 68, 0.9);
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(4px);
+            font-size: 0.9rem;
+        }
+
+        .logout-btn:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(220,38,38,0.3);
+        }
+
+        .template-box {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            padding: 20px 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+
+        .template-box:hover {
+            background: rgba(255,255,255,0.12);
+            border-color: rgba(59,130,246,0.5);
+        }
+
+        .template-box label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: #cbd5e1;
+        }
+
+        .template-box label i {
+            color: #3b82f6;
+            font-size: 1.2rem;
+        }
+
+        .template-box textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            color: #fff;
+            font-family: 'Plus Jakarta Sans', monospace;
+            font-size: 0.9rem;
+            resize: vertical;
+            transition: 0.2s;
+        }
+
+        .template-box textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: rgba(0,0,0,0.6);
+        }
+
+        .code-note {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-top: 10px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .code-note span {
+            background: rgba(59,130,246,0.2);
+            padding: 4px 12px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 24px;
+            background: rgba(255,255,255,0.03);
+            padding: 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 16px 12px;
+            background: rgba(59,130,246,0.15);
+            color: #e0f2fe;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+        }
+
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            vertical-align: middle;
+        }
+
+        tr:hover td {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .status-select, .access-link-input, .access-desc-input, .license-key-input {
+            padding: 8px 12px;
+            border-radius: 40px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: #1e293b;
+            color: white;
+            font-size: 0.8rem;
+            width: 100%;
+            max-width: 160px;
+            transition: 0.2s;
+        }
+
+        .status-select:focus, .access-link-input:focus, .access-desc-input:focus, .license-key-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .btn-update {
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            border: none;
+            padding: 8px 14px;
+            border-radius: 30px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.75rem;
+        }
+
+        .btn-update:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59,130,246,0.4);
+        }
+
+        .btn-wa {
+            background: #25D366;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 30px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .btn-wa:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+        }
+
+        .login-box {
+            max-width: 420px;
+            margin: 200px auto;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(20px);
+            border-radius: 40px;
+            padding: 45px 35px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 30px 50px rgba(0,0,0,0.3);
+        }
+
+        .login-box h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            color: white;
+            font-size: 1rem;
+            margin: 10px 0;
+        }
+
+        .login-box button {
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-box button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(59,130,246,0.4);
+        }
+
+        @media (max-width: 768px) {
+            .admin-wrapper { margin-top: 60px; padding: 0 16px; }
+            th, td { font-size: 0.7rem; padding: 8px 6px; }
+            .status-select, .access-link-input, .access-desc-input, .license-key-input { max-width: 120px; font-size: 0.7rem; }
+            .btn-wa, .btn-update { padding: 4px 8px; font-size: 0.65rem; }
+            .dashboard-header h1 { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="animated-bg"></div>
+
+<div id="loginSection">
+    <div class="login-box">
+        <h2><i class="fas fa-lock"></i> Admin Login</h2>
+        <input type="password" id="adminPassword" placeholder="Masukkan password admin">
+        <button id="loginBtn"><i class="fas fa-sign-in-alt"></i> Login</button>
+    </div>
+</div>
+
+<div id="adminPanel" style="display: none;">
+    <div class="admin-wrapper">
+        <div class="dashboard-header">
+            <h1><i class="fas fa-chart-line"></i> Manajemen Pesanan</h1>
+            <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+
+        <div class="template-box">
+            <label><i class="fab fa-whatsapp"></i> Template Pesan WhatsApp</label>
+            <textarea id="waTemplate" rows="3">Halo {nama}, terima kasih sudah memesan {produk}. Pesanan Anda sudah SUCCESS. Berikut kode aktivasi bot Flight Tracker Anda: {license_key}. Cara aktivasi: kirim /activate {license_key} ke bot Flight Tracker.</textarea>
+            <div class="code-note">
+                <span><i class="fas fa-code"></i> {nama} → nama pelanggan</span>
+                <span><i class="fas fa-code"></i> {produk} → nama produk</span>
+                <span><i class="fas fa-code"></i> {license_key} → kode lisensi bot</span>
+                <span><i class="fas fa-magic"></i> Otomatis diganti saat kirim pesan</span>
+            </div>
+        </div>
+
+        <div class="glass-card" style="padding: 20px;">
+            <div class="table-container">
+                <table id="ordersTable">
+                    <thead>
+                        <tr><th>ID</th><th>Ref</th><th>Nama</th><th>WA</th><th>Produk</th><th>Jumlah</th><th>Metode</th><th>Status</th><th>License Key</th><th>Link Akses</th><th>Deskripsi</th><th>Aksi</th><th>Kirim WA</th></tr>
+                    </thead>
+                    <tbody id="ordersBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+    const SUPABASE_URL = 'https://gizgdcgidpbathnzgdqm.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdpemdkY2dpZHBiYXRobnpnZHFtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk2NDg4MDIsImV4cCI6MjA5NTIyNDgwMn0.a2x0Sa2QOsVYTkFs3RFVS4v-bcXiEpHx6CGtDB0Joa8';
+    const _supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const ADMIN_PASSWORD = 'botstore123';
+
+    let loginSection = document.getElementById('loginSection');
+    let adminPanel = document.getElementById('adminPanel');
+    let loginBtn = document.getElementById('loginBtn');
+    let logoutBtn = document.getElementById('logoutBtn');
+    let passwordInput = document.getElementById('adminPassword');
+
+    function doLogin() {
+        if (passwordInput.value === ADMIN_PASSWORD) {
+            localStorage.setItem('admin_logged_in', 'true');
+            loginSection.style.display = 'none';
+            adminPanel.style.display = 'block';
+            loadOrders();
+        } else {
+            alert('Password salah!');
+        }
+    }
+
+    function doLogout() {
+        localStorage.removeItem('admin_logged_in');
+        loginSection.style.display = 'block';
+        adminPanel.style.display = 'none';
+    }
+
+    if (loginBtn) loginBtn.addEventListener('click', doLogin);
+    if (logoutBtn) logoutBtn.addEventListener('click', doLogout);
+
+    if (localStorage.getItem('admin_logged_in') === 'true') {
+        loginSection.style.display = 'none';
+        adminPanel.style.display = 'block';
+        loadOrders();
+    }
+
+    function generateLicenseKey(packageName) {
+        const prefix = packageName.toUpperCase().slice(0, 4);
+        const randomPart = Math.random().toString(36).substring(2, 8).toUpperCase();
+        return `${prefix}-${randomPart}`;
+    }
+
+    async function getOrCreateLicense(orderId, packageName, productName, amount) {
+        // Cek apakah sudah ada license untuk order ini
+        const { data: existing, error: fetchError } = await _supabase
+            .from('bot_licenses')
+            .select('license_key')
+            .eq('order_id', orderId)
+            .maybeSingle();
+        if (fetchError) {
+            console.error('Error fetching license:', fetchError);
+            return null;
+        }
+        if (existing) return existing.license_key;
+
+        // Tentukan quota berdasarkan amount atau packageName
+        let quota = 0;
+        let pkg = packageName;
+        if (amount === 75000 || (productName && productName.toLowerCase().includes('starter'))) {
+            quota = 100;
+            pkg = 'STARTER';
+        } else if (amount === 150000 || (productName && productName.toLowerCase().includes('pro'))) {
+            quota = 500;
+            pkg = 'PRO';
+        } else if (amount === 350000 || (productName && productName.toLowerCase().includes('business'))) {
+            quota = -1; // unlimited
+            pkg = 'BUSINESS';
+        } else {
+            // fallback berdasarkan nama produk
+            if (productName && productName.toLowerCase().includes('starter')) quota = 100;
+            else if (productName && productName.toLowerCase().includes('pro')) quota = 500;
+            else if (productName && productName.toLowerCase().includes('business')) quota = -1;
+            else quota = 100;
+        }
+
+        const licenseKey = generateLicenseKey(pkg);
+        const { error: insertError } = await _supabase
+            .from('bot_licenses')
+            .insert({
+                license_key: licenseKey,
+                product_name: 'flight_tracker',
+                order_id: orderId,
+                package_name: pkg,
+                quota: quota,
+                used_count: 0,
+                status: 'ACTIVE',
+                created_at: new Date().toISOString()
+            });
+        if (insertError) {
+            console.error('Error inserting license:', insertError);
+            return null;
+        }
+        return licenseKey;
+    }
+
+    function getWhatsAppLink(order, templateText, licenseKey = '') {
+        let pesan = templateText
+            .replace(/{nama}/g, order.customer_name || 'Pelanggan')
+            .replace(/{produk}/g, order.product || 'produk')
+            .replace(/{license_key}/g, licenseKey);
+        let waNumber = order.customer_wa.replace(/\D/g, '');
+        if (!waNumber.startsWith('62')) {
+            if (waNumber.startsWith('0')) waNumber = '62' + waNumber.substring(1);
+        }
+        return `https://wa.me/${waNumber}?text=${encodeURIComponent(pesan)}`;
+    }
+
+    async function loadOrders() {
+        const { data, error } = await _supabase
+            .from('orders_manual')
+            .select('*')
+            .order('created_at', { ascending: false });
+        if (error) {
+            console.error(error);
+            alert('Gagal mengambil data: ' + error.message);
+            return;
+        }
+
+        const tbody = document.getElementById('ordersBody');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+        const templateTextarea = document.getElementById('waTemplate');
+
+        for (const order of data) {
+            const row = tbody.insertRow();
+            row.insertCell(0).innerText = order.id;
+            row.insertCell(1).innerText = order.ref;
+            row.insertCell(2).innerText = order.customer_name;
+            row.insertCell(3).innerText = order.customer_wa;
+            row.insertCell(4).innerText = order.product;
+            row.insertCell(5).innerText = 'Rp ' + order.amount.toLocaleString();
+            row.insertCell(6).innerText = order.payment_method;
+
+            const statusCell = row.insertCell(7);
+            const select = document.createElement('select');
+            select.className = 'status-select';
+            select.innerHTML = `
+                <option value="PENDING" ${order.status === 'PENDING' ? 'selected' : ''}>PENDING</option>
+                <option value="SUCCESS" ${order.status === 'SUCCESS' ? 'selected' : ''}>SUCCESS</option>
+                <option value="REJECTED" ${order.status === 'REJECTED' ? 'selected' : ''}>REJECTED</option>
+            `;
+            statusCell.appendChild(select);
+
+            const licenseCell = row.insertCell(8);
+            let licenseKeyDisplay = '';
+            let currentLicenseKey = '';
+
+            // Cek apakah produk ini untuk Flight Tracker (mengandung kata flight atau tracker)
+            const isFlight = order.product && (order.product.toLowerCase().includes('flight') || order.product.toLowerCase().includes('tracker'));
+            if (order.status === 'SUCCESS' && isFlight) {
+                const license = await getOrCreateLicense(order.id, '', order.product, order.amount);
+                if (license) {
+                    currentLicenseKey = license;
+                    licenseKeyDisplay = license;
+                } else {
+                    licenseKeyDisplay = 'Gagal generate';
+                }
+            } else {
+                licenseKeyDisplay = '-';
+            }
+            licenseCell.innerText = licenseKeyDisplay;
+
+            const linkCell = row.insertCell(9);
+            const linkInput = document.createElement('input');
+            linkInput.type = 'text';
+            linkInput.value = order.access_link || '';
+            linkInput.placeholder = 'https://t.me/...';
+            linkInput.className = 'access-link-input';
+            linkCell.appendChild(linkInput);
+
+            const descCell = row.insertCell(10);
+            const descInput = document.createElement('input');
+            descInput.type = 'text';
+            descInput.value = order.access_description || '';
+            descInput.placeholder = 'Catatan internal...';
+            descInput.className = 'access-desc-input';
+            descCell.appendChild(descInput);
+
+            const actionCell = row.insertCell(11);
+            const updateBtn = document.createElement('button');
+            updateBtn.innerText = 'Update';
+            updateBtn.className = 'btn-update';
+            updateBtn.onclick = async () => {
+                const newStatus = select.value;
+                const newLink = linkInput.value;
+                const newDesc = descInput.value;
+                const { error: updateError } = await _supabase
+                    .from('orders_manual')
+                    .update({ 
+                        status: newStatus, 
+                        access_link: newLink, 
+                        access_description: newDesc,
+                        updated_at: new Date().toISOString()
+                    })
+                    .eq('id', order.id);
+                if (updateError) {
+                    alert('Gagal update: ' + updateError.message);
+                } else {
+                    alert('Berhasil diupdate');
+                    loadOrders(); // refresh
+                }
+            };
+            actionCell.appendChild(updateBtn);
+
+            const waCell = row.insertCell(12);
+            const waBtn = document.createElement('a');
+            waBtn.innerHTML = '<i class="fab fa-whatsapp"></i> Kirim Pesan';
+            waBtn.className = 'btn-wa';
+            waBtn.href = '#';
+            waBtn.onclick = (e) => {
+                e.preventDefault();
+                const currentTemplate = document.getElementById('waTemplate').value;
+                const link = getWhatsAppLink(order, currentTemplate, currentLicenseKey);
+                window.open(link, '_blank');
+            };
+            waCell.appendChild(waBtn);
+        }
+    }
+</script>
+</body>
+</html>

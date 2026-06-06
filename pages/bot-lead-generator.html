@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lead Generator Bot - BotStore</title>
+    <!-- Link ke CSS Utama -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* CSS SAMA PERSIS KAYAK SEBELUMNYA */
+        :root { --bg-dark: #0a0f1c; --glass-bg: rgba(255, 255, 255, 0.05); --glass-border: rgba(255, 255, 255, 0.1); --text-main: #ffffff; --text-muted: #94a3b8; --primary: #3b82f6; --accent: #8b5cf6; --success: #10b981; }
+        body { background-color: var(--bg-dark); color: var(--text-main); font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; padding: 0; line-height: 1.6; }
+        .detail-wrapper { max-width: 1100px; margin: 0 auto; padding: 140px 20px 60px; position: relative; z-index: 2; }
+        .glass-box { background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 24px; padding: 40px; margin-bottom: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
+        .hero-detail { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 30px; background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(139,92,246,0.1)); border: 1px solid rgba(59,130,246,0.3); }
+        .hero-text h1 { font-size: 2.5rem; margin: 0 0 10px 0; background: linear-gradient(135deg, #fff, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-text p { color: var(--text-muted); margin: 0; font-size: 1.1rem; }
+        .hero-price-block { text-align: right; }
+        .price-tag { font-size: 2.5rem; font-weight: 800; color: #fff; display: block; }
+        .price-sub { font-size: 0.9rem; color: var(--text-muted); }
+        .btn-buy-detail { display: inline-block; background: var(--success); color: #fff; padding: 12px 30px; border-radius: 50px; font-weight: 700; text-decoration: none; transition: transform 0.2s; box-shadow: 0 10px 20px rgba(16,185,129,0.3); cursor: pointer; border: none; }
+        .btn-buy-detail:hover { transform: translateY(-3px); background: #059669; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .feature-item { background: rgba(255,255,255,0.03); padding: 20px; border-radius: 16px; border-left: 4px solid var(--primary); }
+        .feature-item h4 { margin: 0 0 8px 0; color: #fff; }
+        .feature-item p { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
+        .pricing-container { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .pricing-card { flex: 1; min-width: 220px; max-width: 260px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 25px; text-align: center; transition: 0.3s; position: relative; }
+        .pricing-card:hover { border-color: var(--primary); transform: translateY(-5px); }
+        .pricing-card.highlight { border: 2px solid var(--accent); background: linear-gradient(180deg, rgba(139,92,246,0.1), rgba(0,0,0,0)); transform: scale(1.05); z-index: 2; }
+        .pricing-card h3 { color: #fff; margin-top: 0; }
+        .pricing-card .price { font-size: 1.8rem; font-weight: 800; margin: 15px 0; color: #fff; }
+        .pricing-card ul { list-style: none; padding: 0; text-align: left; margin: 20px 0; }
+        .pricing-card li { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); color: var(--text-muted); font-size: 0.8rem; }
+        .pricing-card li::before { content: "✓"; color: var(--success); margin-right: 8px; }
+        .comp-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        .comp-table th, .comp-table td { padding: 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .comp-table th { color: var(--primary); }
+        .comp-table td { color: var(--text-muted); }
+        @media (max-width: 768px) { .hero-detail { flex-direction: column; text-align: center; } .hero-price-block { text-align: center; } .pricing-card.highlight { transform: none; } .pricing-card { min-width: 180px; } }
+        
+        /* TAMBAHAN: Style Dropdown Payment */
+        #paymentMethod {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            background: #2a2a2a;
+            color: #fff;
+            border: 1px solid #444;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 0.95rem;
+        }
+        #paymentMethod:focus { outline: none; border-color: #10b981; }
+        #paymentMethod option { background: #1a1a1a; color: #fff; }
+
+        /* Animasi untuk notifikasi */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -40%);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BACKGROUND BLOB -->
+    <div class="liquid-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand"><span class="logo-text">BotStore</span></div>
+            <div class="nav-links">
+			<a href="../client-order.html" class="nav-link">Pesanan Saya</a>
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../produk.html" class="nav-link active">Produk</a>
+                <a href="../faq.html" class="nav-link">FAQ</a>
+                <a href="../contact.html" class="nav-link">Kontak</a>             
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <div id="page-wrapper">
+        <div class="detail-wrapper">
+            
+            <!-- Tombol Kembali -->
+            <a href="../produk.html" style="color:#94a3b8; text-decoration:none; font-weight:600; display:inline-flex; align-items:center; gap:5px;">← Kembali ke Produk</a>
+
+            <!-- 1. HERO IMAGE - Contoh Hasil Scraping -->
+            <div class="glass-box" style="text-align: center; padding: 20px;">
+                <img src="../assets/images/sample-data.png" alt="Contoh hasil scraping Google Maps" style="max-width: 100%; border-radius: 24px; box-shadow: 0 15px 30px rgba(0,0,0,0.4);">
+                <p style="margin-top: 16px; color: #94a3b8; font-size: 0.85rem;">📊 Contoh data bisnis yang dihasilkan oleh Lead Generator Bot</p>
+            </div>
+
+            <!-- 2. DESKRIPSI -->
+            <div class="glass-box">
+                <h2 style="margin-top:0; color:#fff;">📋 Deskripsi Produk</h2>
+                <p style="color:#cbd5e1;">
+                    Temukan ratusan calon klien potensial hanya dengan satu ketikan! Bot ini dirancang khusus untuk Sales, Marketer, dan Agency.
+                    Cukup ketik <code>/cari cafe bandung</code>, bot langsung mengirim data lengkap (Nama, No HP, Website, Rating) dalam hitungan detik.
+                </p>
+            </div>
+
+            <!-- 3. FITUR UTAMA -->
+            <div class="glass-box">
+                <h2 style="margin-top:0; color:#fff;">🚀 Fitur Unggulan</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <h4>⚡ Super Cepat</h4>
+                        <p>Rata-rata 5-15 detik per pencarian. Jauh lebih cepat dari manual.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>✅ Data Lengkap</h4>
+                        <p>Termasuk No HP, Website, dan Rating Google Maps.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>🔐 100% Legal</h4>
+                        <p>Menggunakan API resmi SerpApi. Aman dari banned.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4>📱 Akses Telegram</h4>
+                        <p>Tanpa install software. Cukup lewat HP kamu.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. PAKET HARGA (UPDATE: 4 PAKET) -->
+            <div class="glass-box" style="text-align:center;">
+                <h2 style="color:#fff;">💎 Pilih Paket</h2>
+                <p style="color:#94a3b8; margin-bottom:30px;">Pilih sesuai kebutuhan bisnis kamu.</p>
+                
+                <div class="pricing-container">
+                    <!-- Paket FREE TRIAL (Rp 0, sekali pakai, 3 pencarian) -->
+                    <div class="pricing-card">
+                        <h3 style="color:#10b981;">FREE TRIAL</h3>
+                        <div class="price">Rp 0</div>
+                        <ul>
+                            <li>3 Pencarian bisnis (sekali pakai)</li>
+                            <li>Data dasar (nama, alamat, telepon)</li>
+                            <li>Tidak perlu kartu kredit</li>
+                            <li>⚠️ Hanya 1x per user</li>
+                        </ul>
+                        <a href="https://wa.me/6283890193128?text=Halo%20saya%20mau%20coba%20Free%20Trial%20Lead%20Generator%20Bot" class="btn-buy-detail" style="background:rgba(255,255,255,0.1); box-shadow:none;">Coba Gratis</a>
+                    </div>
+
+                    <!-- Paket STARTER (Rp 49k, 100 pencarian) - tanpa export CSV -->
+                    <div class="pricing-card">
+                        <h3 style="color:#3b82f6;">STARTER</h3>
+                        <div class="price">Rp 49k<span style="font-size:0.9rem; font-weight:400;">/bln</span></div>
+                        <ul>
+                            <li>100 Pencarian/bulan</li>
+                            <li>Data lengkap + website & rating</li>
+                            <li>Response time normal</li>
+                            <li>💡 Cocok: Freelancer & sales pemula</li>
+                        </ul>
+                        <button onclick="openCheckout(49000, 'Lead Generator Bot - Paket STARTER')" class="btn-buy-detail">Beli Sekarang</button>
+                    </div>
+
+                    <!-- Paket PRO (BEST SELLER) - dengan export CSV -->
+                    <div class="pricing-card highlight">
+                        <span class="badge-premium" style="position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:#8b5cf6;">BEST SELLER</span>
+                        <h3 style="color:#8b5cf6;">PRO</h3>
+                        <div class="price">Rp 99k<span style="font-size:0.9rem; font-weight:400;">/bln</span></div>
+                        <ul>
+                            <li>300 Pencarian/bulan</li>
+                            <li>Prioritas queue (2x lebih cepat)</li>
+                            <li>Export CSV/Excel ready</li>
+                            <li>Custom area pencarian</li>
+                            <li>Template WhatsApp outreach</li>
+                            <li>Support via Telegram</li>
+                            <li>💡 Cocok: Agency & sales profesional</li>
+                        </ul>
+                        <button onclick="openCheckout(99000, 'Lead Generator Bot - Paket PRO')" class="btn-buy-detail">Beli Sekarang</button>
+                    </div>
+
+                    <!-- Paket AGENCY - dengan export CSV -->
+                    <div class="pricing-card">
+                        <h3 style="color:#ec4899;">AGENCY</h3>
+                        <div class="price">Rp 299k<span style="font-size:0.9rem; font-weight:400;">/bln</span></div>
+                        <ul>
+                            <li>UNLIMITED pencarian</li>
+                            <li>Export CSV/Excel ready</li>
+                            <li>API access (integrasi)</li>
+                            <li>White label option (rebranding)</li>
+                            <li>Dedicated support 24/7</li>
+                            <li>Custom feature request</li>
+                            <li>💡 Cocok: Agency besar & enterprise</li>
+                        </ul>
+                        <button onclick="openCheckout(299000, 'Lead Generator Bot - Paket AGENCY')" class="btn-buy-detail" style="background:#ec4899;">Hubungi Kami</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. PERBANDINGAN -->
+            <div class="glass-box">
+                <h2 style="margin-top:0; color:#fff;">📊 Perbandingan: Manual vs Bot</h2>
+                <table class="comp-table">
+                    <thead>
+                        <tr><th>Aspek</th><th>Manual</th><th>Lead Generator Bot</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Waktu 100 Data</td><td>5-8 Jam</td><td style="color:#10b981; font-weight:bold;">15-30 Menit</td></tr>
+                        <tr><td>Akurasi</td><td>Rentan Salah</td><td style="color:#10b981; font-weight:bold;">100% Akurat</td></tr>
+                        <tr><td>Biaya SDM</td><td>Mahal</td><td style="color:#10b981; font-weight:bold;">Murah</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 6. CTA FINAL -->
+            <div class="glass-box" style="text-align:center; background:linear-gradient(135deg, rgba(59,130,246,0.2), rgba(139,92,246,0.2));">
+                <h2 style="margin-top:0;">💪 Siap Dapat Klien Lebih Banyak?</h2>
+                <p style="color:#cbd5e1; margin-bottom:20px;">Jangan biarkan kompetitor mendahului Anda.</p>
+                <button onclick="openCheckout(99000, 'Lead Generator Bot')" class="btn-buy-detail" style="padding:15px 40px; font-size:1.1rem;">Chat WhatsApp Sekarang →</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 BotStore. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL CHECKOUT DENGAN PILIHAN PEMBAYARAN -->
+    <div id="checkoutModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; justify-content:center; align-items:center;">
+        <div style="background: linear-gradient(135deg, #111b33, #1a1a2e); padding:35px; border-radius:20px; max-width:450px; width:90%; color:#fff; border:1px solid rgba(59, 130, 246, 0.3);">
+            <h3 style="margin:0 0 20px 0; text-align:center; font-size:1.5rem;">Checkout</h3>
+            
+            <input type="text" id="custName" placeholder="Nama Lengkap" style="width:100%; padding:14px; margin-bottom:15px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#fff; border-radius:10px;">
+            <input type="text" id="custWA" placeholder="Nomor WhatsApp (08xx...)" style="width:100%; padding:14px; margin-bottom:15px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#fff; border-radius:10px;">
+            
+            <select id="paymentMethod" style="width:100%; padding:14px; margin-bottom:20px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#fff; border-radius:10px;">
+                <option value="" selected disabled>-- Pilih Pembayaran --</option>
+                <option value="QRIS">📱 QRIS (Scan QR Code)</option>
+                <option value="BRI">🏦 Transfer BRI</option>
+            </select>
+            
+            <button onclick="submitManualOrder()" style="width:100%; padding:16px; background:linear-gradient(135deg, #3b82f6, #06b6d4); color:#fff; border:none; border-radius:10px; font-weight:700; cursor:pointer;">
+                Lanjutkan Pembayaran
+            </button>
+            <button onclick="closeCheckout()" style="width:100%; padding:12px; margin-top:10px; background:transparent; color:#94a3b8; border:1px solid rgba(255,255,255,0.2); border-radius:10px; cursor:pointer;">
+                Batal
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL QRIS - UKURAN PAS & NOTIFIKASI MODERN -->
+    <div id="qrisModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); backdrop-filter:blur(8px); z-index:9999; justify-content:center; align-items:center;">
+        <div style="background: linear-gradient(145deg, #1e293b, #0f172a); border:1px solid rgba(16,185,129,0.4); border-radius:24px; max-width:340px; width:85%; max-height:90vh; overflow-y:auto; padding:20px 16px; text-align:center; box-shadow:0 25px 40px rgba(0,0,0,0.5); margin:auto;">
+            
+            <div style="font-size:2rem;">📱</div>
+            <h3 style="color:#10b981; margin:6px 0 2px 0; font-size:1.3rem;">Scan QRIS</h3>
+            <p style="color:#94a3b8; font-size:0.7rem; margin-bottom:15px;">Dana • GoPay • OVO • Bank</p>
+
+            <div style="background:#ffffff; border-radius:16px; padding:8px; display:inline-block; margin-bottom:15px;">
+                <img src="../assets/images/qris-code.png" alt="QRIS" style="width:180px; height:180px; display:block; border-radius:8px;">
+            </div>
+
+            <div style="background:rgba(16,185,129,0.1); border-radius:12px; padding:8px; margin-bottom:15px;">
+                <p style="margin:0; font-size:0.7rem; color:#cbd5e1;">Total Pembayaran</p>
+                <p style="margin:0; font-size:1.4rem; font-weight:800; color:#10b981;" id="qrisAmount">Rp 0</p>
+            </div>
+
+            <div style="text-align:left; background:rgba(255,255,255,0.05); border-radius:12px; padding:10px 12px; margin-bottom:15px;">
+                <p style="margin:0 0 5px 0; font-weight:700; color:#fff; font-size:0.75rem;">📌 Cara:</p>
+                <ul style="margin:0; padding-left:18px; color:#94a3b8; font-size:0.7rem; line-height:1.4;">
+                    <li>Buka aplikasi bank / e-wallet</li>
+                    <li>Pilih menu Scan QRIS</li>
+                    <li>Scan kode di atas</li>
+                    <li>Konfirmasi pembayaran</li>
+                </ul>
+            </div>
+
+            <button onclick="confirmQRISPayment()" style="background:#10b981; width:100%; padding:10px; border:none; border-radius:40px; font-weight:700; color:#fff; font-size:0.9rem; cursor:pointer; margin-bottom:8px;">
+                ✅ Saya Sudah Bayar
+            </button>
+            <button onclick="closeQRISModal()" style="background:transparent; border:1px solid #475569; width:100%; padding:8px; border-radius:40px; color:#94a3b8; cursor:pointer; font-size:0.8rem;">
+                Tutup
+            </button>
+
+            <p style="font-size:0.65rem; color:#64748b; margin-top:12px;">
+                Kendala? <a href="https://wa.me/6283890193128" style="color:#10b981;">Chat WhatsApp</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        (function() {
+            // Konfigurasi Supabase
+            const SUPABASE_URL = 'https://gizgdcgidpbathnzgdqm.supabase.co';
+            const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdpemdkY2dpZHBiYXRobnpnZHFtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk2NDg4MDIsImV4cCI6MjA5NTIyNDgwMn0.a2x0Sa2QOsVYTkFs3RFVS4v-bcXiEpHx6CGtDB0Joa8';
+            const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+            let currentAmount = 0;
+            let currentProduct = '';
+
+            // Pastikan fungsi global tersedia
+            window.openCheckout = function(amount, product) {
+                console.log('openCheckout called', amount, product);
+                currentAmount = amount;
+                currentProduct = product;
+                const modal = document.getElementById('checkoutModal');
+                if (modal) modal.style.display = 'flex';
+                else console.error('Modal checkout tidak ditemukan');
+            };
+
+            window.closeCheckout = function() {
+                const modal = document.getElementById('checkoutModal');
+                if (modal) modal.style.display = 'none';
+            };
+
+            window.submitManualOrder = async function() {
+                const name = document.getElementById('custName').value.trim();
+                const wa = document.getElementById('custWA').value.trim();
+                const paymentMethod = document.getElementById('paymentMethod').value;
+
+                if (!name || !wa) {
+                    alert('⚠️ Nama dan Nomor WhatsApp wajib diisi!');
+                    return;
+                }
+                if (!wa.match(/^08[0-9]{8,11}$/)) {
+                    alert('⚠️ Format nomor WhatsApp salah! Contoh: 08123456789');
+                    return;
+                }
+                if (!paymentMethod) {
+                    alert('⚠️ Pilih metode pembayaran!');
+                    return;
+                }
+
+                const ref = 'ORD-' + Date.now() + '-' + Math.random().toString(36).substr(2, 4);
+                console.log('Menyimpan order:', ref);
+
+                const { error } = await supabase
+                    .from('orders_manual')
+                    .insert([{
+                        ref: ref,
+                        customer_name: name,
+                        customer_wa: wa,
+                        product: currentProduct,
+                        amount: currentAmount,
+                        payment_method: paymentMethod,
+                        status: 'PENDING',
+                        created_at: new Date().toISOString(),
+                        updated_at: new Date().toISOString()
+                    }]);
+
+                if (error) {
+                    console.error('Supabase error:', error);
+                    alert('Gagal menyimpan pesanan. Silakan coba lagi atau hubungi admin.');
+                    return;
+                }
+
+                window.closeCheckout();
+
+                if (paymentMethod === 'QRIS') {
+                    const qrisAmountSpan = document.getElementById('qrisAmount');
+                    if (qrisAmountSpan) qrisAmountSpan.textContent = currentAmount.toLocaleString('id-ID');
+                    const qrisModal = document.getElementById('qrisModal');
+                    if (qrisModal) qrisModal.style.display = 'flex';
+                } else {
+                    alert(`✅ Pesanan berhasil dibuat!\n\nSilakan transfer ke rekening BRI: 1234-5678-9012 a.n. BOTSTORE OFFICIAL\nNominal: Rp ${currentAmount.toLocaleString('id-ID')}\n\nSetelah transfer, konfirmasi ke WhatsApp 0838-9019-3128 dengan menyebutkan kode: ${ref}`);
+                }
+            };
+
+            window.closeQRISModal = function() {
+                const modal = document.getElementById('qrisModal');
+                if (modal) modal.style.display = 'none';
+            };
+
+            window.confirmQRISPayment = function() {
+                window.showNotification(
+                    '✅ Pembayaran Diterima',
+                    'Pembayaran Anda akan diverifikasi dalam maksimal 1x24 jam. Akses bot akan dikirim ke WhatsApp/Telegram Anda. Terima kasih!',
+                    'success'
+                );
+                window.closeQRISModal();
+            };
+
+            window.showNotification = function(title, message, type = 'success') {
+                const popup = document.createElement('div');
+                popup.style.position = 'fixed';
+                popup.style.top = '50%';
+                popup.style.left = '50%';
+                popup.style.transform = 'translate(-50%, -50%)';
+                popup.style.backgroundColor = type === 'success' ? '#10b981' : '#ef4444';
+                popup.style.color = '#fff';
+                popup.style.padding = '24px 32px';
+                popup.style.borderRadius = '24px';
+                popup.style.fontFamily = "'Plus Jakarta Sans', sans-serif";
+                popup.style.fontWeight = '600';
+                popup.style.textAlign = 'center';
+                popup.style.zIndex = '100000';
+                popup.style.boxShadow = '0 25px 40px rgba(0,0,0,0.4)';
+                popup.style.backdropFilter = 'blur(10px)';
+                popup.style.border = '1px solid rgba(255,255,255,0.2)';
+                popup.style.minWidth = '300px';
+                popup.style.maxWidth = '90%';
+                popup.style.animation = 'fadeInUp 0.3s ease';
+                popup.innerHTML = `
+                    <div style="font-size: 2.5rem; margin-bottom: 12px;">${type === 'success' ? '✅' : '⚠️'}</div>
+                    <div style="font-size: 1.3rem; margin-bottom: 8px; font-weight: 800;">${title}</div>
+                    <div style="font-size: 0.9rem; opacity: 0.9; line-height: 1.5;">${message}</div>
+                `;
+                document.body.appendChild(popup);
+                setTimeout(() => {
+                    popup.style.transition = 'opacity 0.5s';
+                    popup.style.opacity = '0';
+                    setTimeout(() => popup.remove(), 500);
+                }, 4000);
+            };
+
+            window.onclick = function(event) {
+                const checkout = document.getElementById('checkoutModal');
+                const qris = document.getElementById('qrisModal');
+                if (event.target === checkout) window.closeCheckout();
+                if (event.target === qris) window.closeQRISModal();
+            };
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BotStore - Marketplace Bot & Automation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #0f172a;
+            --bg-fluid: #1e3a8a;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-primary: #ffffff;
+            --text-secondary: #e2e8f0;
+            --accent-1: #3b82f6;
+            --accent-2: #06b6d4;
+            --accent-3: #f59e0b;
+            --gradient: linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 100%);
+            --shadow-color: rgba(6, 182, 212, 0.3);
+        }
+    </style>
+</head>
+<body>
+<!-- Scroll Progress Bar -->
+<div class="scroll-progress-bar" id="progressBar"></div>
+    <a href="https://wa.me/6283890193128" class="float-wa" target="_blank" aria-label="Chat WhatsApp">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+    <button class="back-to-top" aria-label="Kembali ke atas">↑</button>
+
+    <div class="liquid-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="logo-text">BotStore</span>
+            </div>
+            <div class="nav-links">
+                <a href="client-order.html" class="nav-link">Pesanan Saya</a>
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="produk.html" class="nav-link">Produk</a>
+                <a href="faq.html" class="nav-link">FAQ</a>
+                <a href="contact.html" class="nav-link">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <div id="page-wrapper">
+        <section class="hero-cyberpunk-v2">
+            <div class="hero-overlay"></div>
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-text-content">
+                        <div class="hero-badge">
+                            <span class="pulse-dot"></span>
+                            100% Gratis & Premium
+                        </div>
+                        <h1 class="hero-title-v2">
+                            Automasi Pekerjaan<br>
+                            <span class="gradient-text">Jadi Lebih Mudah</span>
+                        </h1>
+                        <p class="hero-desc-v2">
+                            Koleksi bot WhatsApp, Telegram, dan tools produktivitas untuk bantu kerja harian kamu. 
+                            Cepat, ringan, dan langsung jalan!
+                        </p>
+                        <div class="hero-buttons-v2">
+                            <a href="#free-bot" class="btn-cyber-primary">
+                                <span>🚀</span> Cek Bot Gratis
+                            </a>
+                            <a href="produk.html" class="btn-cyber-secondary">
+                                <span>💎</span> Lihat Produk Premium
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hero-image-space"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="products" class="products" style="background: rgba(0,0,0,0.2);">
+            <div class="container">
+                <h2 class="section-title">Bot Gratis Tersedia</h2>
+                <p class="section-subtitle">Coba sekarang tanpa biaya tambahan</p>
+                <div class="product-grid">
+                    <!-- Olassistant - Tampilan ringkas di home -->
+                    <div class="product-card" id="free-bot">
+                        <div class="card-badge free">GRATIS</div>
+                        <div class="card-icon-wrapper">
+                            <span class="card-icon">🤖</span>
+                        </div>
+                        <h3 class="card-title">Olassistant — Partner Hitung Cuan</h3>
+                        <p class="card-desc">
+                            Bot Telegram pintar yang bantu hitung untung-rugi, tentukan harga jual, evaluasi diskon, dan ambil keputusan bisnis lebih percaya diri. <strong>100% Gratis • Tanpa Iklan • Akses Terbatas</strong>
+                        </p>
+                        <div class="card-footer">
+                            <span class="card-price">Akses Terbatas • 100% Gratis</span>
+                            <!-- PERUBAHAN: link diarahkan ke pages/olassistant.html, bukan ke WA -->
+                            <a href="pages/olassistant.html" class="btn btn-card">🎯 Lihat Detail</a>
+                        </div>
+                        <div style="margin-top: 12px; font-size: 0.75rem; color: #94a3b8; text-align: center; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 10px;">
+                            🔐 <strong>Privasi & Gratis</strong> — Tidak ada data yang disimpan. Tidak ada premium. 
+                            <br>💡 Informasi lengkap fitur tersedia di halaman khusus.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIAL SLIDER -->
+        <section class="testimonials-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="badge-testimonial">⭐ TESTIMONI USER</span>
+                    <h2 class="section-title">Apa Kata Mereka?</h2>
+                    <p class="section-subtitle">Ribuan pebisnis sudah merasakan manfaat bot kami</p>
+                </div>
+                
+                <div class="testimonial-slider">
+                    <div class="testimonial-track" id="testimonialTrack">
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card">
+                                <div class="quote-icon">❝</div>
+                                <p class="testimonial-text">"Bot WhatsApp-nya ngebantu banget buat handle customer service toko online saya. Auto-reply cerdas dan database CRM-nya mantap!"</p>
+                                <div class="testimonial-author">
+                                    <div class="author-avatar">👤</div>
+                                    <div class="author-info">
+                                        <h4>Andi Pratama</h4>
+                                        <span>Owner Toko Elektronik</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card">
+                                <div class="quote-icon">❝</div>
+                                <p class="testimonial-text">"All-in-One Bundle-nya worth it banget! Semua tools jadi satu paket. Support 24/7 juga fast respon. Recommended!"</p>
+                                <div class="testimonial-author">
+                                    <div class="author-avatar">👤</div>
+                                    <div class="author-info">
+                                        <h4>Siti Rahayu</h4>
+                                        <span>Freelance Digital Marketer</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card">
+                                <div class="quote-icon">❝</div>
+                                <p class="testimonial-text">"Gak perlu ribet install software. Tinggal bayar, langsung dapat akses. Aktivasi cepat dan bot-nya stabil banget."</p>
+                                <div class="testimonial-author">
+                                    <div class="author-avatar">👤</div>
+                                    <div class="author-info">
+                                        <h4>Budi Santoso</h4>
+                                        <span>Admin Komunitas Bisnis</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="slider-btn prev" id="prevBtn">◀</button>
+                    <button class="slider-btn next" id="nextBtn">▶</button>
+                    <div class="slider-dots" id="sliderDots"></div>
+                </div>
+            </div>
+        </section>
+
+        <footer id="contact" class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-brand">
+                        <span class="logo-text">BotStore</span>
+                        <p>Solusi automasi untuk pekerjaan harian kamu</p>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Quick Links</h4>
+                        <a href="index.html">Home</a>
+                        <a href="produk.html">Produk</a>
+                        <a href="faq.html">FAQ</a>
+                        <a href="contact.html">Kontak</a>
+                    </div>
+                    <div class="footer-contact">
+                        <h4>Hubungi Kami</h4>
+                        <p>💬 WhatsApp: 0838-9019-3128</p>
+                        <p>📧 support@botstore.id</p>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 BotStore. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Olassistant - Partner Hitung Cuan Bisnis Kamu</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#d3e4fe",
+                        "primary": "#000000",
+                        "inverse-primary": "#bec6e0",
+                        "on-background": "#0b1c30",
+                        "tertiary": "#000000",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#565e74",
+                        "surface-container-low": "#eff4ff",
+                        "surface-bright": "#f8f9ff",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#d3e4fe",
+                        "inverse-on-surface": "#eaf1ff",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#213145",
+                        "primary-fixed": "#dae2fd",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#6bd8cb",
+                        "on-primary-fixed": "#131b2e",
+                        "on-secondary-container": "#006f66",
+                        "outline": "#76777d",
+                        "on-secondary-fixed-variant": "#005049",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "secondary": "#006a61",
+                        "on-tertiary-container": "#98805d",
+                        "background": "#f8f9ff",
+                        "outline-variant": "#c6c6cd",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "secondary-container": "#86f2e4",
+                        "on-surface-variant": "#45464d",
+                        "on-primary-container": "#7c839b",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-container-high": "#dce9ff",
+                        "primary-fixed-dim": "#bec6e0",
+                        "on-secondary-fixed": "#00201d",
+                        "secondary-fixed": "#89f5e7",
+                        "tertiary-fixed": "#fcdeb5",
+                        "surface": "#f8f9ff",
+                        "tertiary-container": "#271901",
+                        "surface-dim": "#cbdbf5",
+                        "on-tertiary-fixed": "#271901",
+                        "primary-container": "#131b2e",
+                        "on-surface": "#0b1c30",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "section-padding": "120px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "container-max": "1280px",
+                        "margin-tablet": "32px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "headline-sm": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                        "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #f8f9ff; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+    </style>
+</head>
+<body class="antialiased text-on-surface">
+
+<!-- TopAppBar -->
+<header class="bg-surface-bright dark:bg-surface-dim full-width top-0 sticky z-50">
+<div class="flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto h-20">
+<div class="font-headline-sm text-headline-sm font-extrabold text-primary dark:text-inverse-primary">
+                Olassistant
+            </div>
+<nav class="hidden md:flex gap-8">
+<a href="../client-order.html" class="font-body-md text-body-md text-secondary dark:text-secondary-fixed font-bold border-b-2 border-secondary hover:text-secondary transition-colors duration-200">Pesanan Saya</a>
+<a href="../index.html" class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant hover:text-secondary transition-colors duration-200">Home</a>
+<a href="../produk.html" class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant hover:text-secondary transition-colors duration-200">Produk</a>
+<a href="../faq.html" class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant hover:text-secondary transition-colors duration-200">FAQ</a>
+<a href="../contact.html" class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant hover:text-secondary transition-colors duration-200">Kontak</a>
+</nav>
+</div>
+</header>
+
+<main>
+<!-- Hero Section -->
+<section class="py-section-padding px-margin-desktop max-w-container-max mx-auto text-center flex flex-col items-center justify-center min-h-[614px]">
+<div class="flex gap-4 mb-8 flex-wrap justify-center">
+<span class="bg-secondary/10 text-secondary font-label-sm text-label-sm px-4 py-2 rounded-xl border border-secondary/20">100% Gratis</span>
+<span class="bg-secondary/10 text-secondary font-label-sm text-label-sm px-4 py-2 rounded-xl border border-secondary/20">Tanpa Iklan</span>
+<span class="bg-secondary/10 text-secondary font-label-sm text-label-sm px-4 py-2 rounded-xl border border-secondary/20">Akses Terbatas</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary max-w-4xl mb-6">🤖 Olassistant — Partner Hitung Cuan Bisnis Kamu</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-10">Bot Telegram pintar yang bantu kamu hitung untung-rugi, tentukan harga jual, evaluasi diskon, dan ambil keputusan bisnis lebih percaya diri.<br/><strong>100% Gratis • Tanpa Iklan • Akses Terbatas</strong></p>
+<a href="https://t.me/Olassistant_bot" target="_blank" class="bg-secondary text-on-secondary font-label-md text-label-md px-8 py-4 rounded-xl hover:scale-95 transition-transform duration-200 flex items-center gap-2 shadow-[0_4px_20px_rgba(0,106,97,0.2)]">
+<span class="material-symbols-outlined">rocket_launch</span>
+                Mulai Gunakan Olassistant
+            </a>
+</section>
+
+<!-- Section 1: Features (2x2 Grid) -->
+<section class="py-section-padding px-margin-desktop max-w-container-max mx-auto" id="features">
+<h2 class="font-headline-md text-headline-md text-primary text-center mb-16">✨ Kenapa Kamu Butuh Bot Ini?</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="bg-surface-container-lowest p-8 rounded-[16px] border border-outline-variant flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-secondary/10 flex items-center justify-center text-secondary mb-6">
+<span class="material-symbols-outlined icon-fill text-3xl">speed</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4">🔹 Hitung dalam Detik</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Gak perlu buka kalkulator, catat di notes, atau pusing mikir rumus. Cukup ketik, langsung dapat jawaban + insight.</p>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-[16px] border border-outline-variant flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-secondary/10 flex items-center justify-center text-secondary mb-6">
+<span class="material-symbols-outlined icon-fill text-3xl">forum</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4">🔹 Bahasa Manusia, Bukan Robot</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Jawabannya nggak kaku kayak mesin. Kayak lagi konsultasi sama temen yang paham bisnis: santai, empatik, dan selalu kasih semangat.</p>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-[16px] border border-outline-variant flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-secondary/10 flex items-center justify-center text-secondary mb-6">
+<span class="material-symbols-outlined icon-fill text-3xl">group</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4">🔹 Cocok untuk Semua Level</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Pemula yang baru jualan? Pro yang mau evaluasi margin? Bot ini dirancang simpel tapi powerful.</p>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-[16px] border border-outline-variant flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-secondary/10 flex items-center justify-center text-secondary mb-6">
+<span class="material-symbols-outlined icon-fill text-3xl">lock</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-4">🔹 Privasi & Gratis</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Tidak ada data yang disimpan. Tidak ada premium. Tidak ada iklan. Fokus bantu kamu, bukan cari cuan dari kamu.</p>
+</div>
+</div>
+</section>
+
+<!-- Section 2: Fitur Inti (2 Columns) - TANPA GAMBAR, RUANG KOSONG UNTUK FOTO SENDIRI -->
+<section class="py-section-padding px-margin-desktop max-w-container-max mx-auto" id="benefits">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary mb-6">🎯 Fitur Inti</h2>
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Hitung harga setelah diskon</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Tentukan harga jual biar untung</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Cek persentase untung/rugi</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Kapan balik modal (Break Even Point)</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Evaluasi margin keuntungan</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Hitung ROI investasi</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Tambah pajak otomatis</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Target jualan: berapa item harus dijual</span>
+</li>
+</ul>
+<p class="font-body-md text-body-md text-on-surface-variant mt-6 italic">*(Detail command akan diberikan setelah akses disetujui)*</p>
+</div>
+<!-- TEMPAT UNTUK FOTO SENDIRI (ganti src dengan file gambar Anda di assets/images) -->
+<div class="h-[400px] rounded-[16px] border border-outline-variant bg-surface-container-lowest overflow-hidden flex items-center justify-center bg-gray-100">
+    <img src="../assets/images/olassistant-demo.png" alt="Ilustrasi Olassistant" class="w-full h-full object-cover" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'text-center p-4 text-on-surface-variant\'><span class=\'material-symbols-outlined text-6xl\'>image</span><p class=\'mt-2\'>Tempat foto Anda<br>Letakkan file gambar di folder assets/images/olassistant-demo.png</p></div>';">
+</div>
+</div>
+</section>
+
+<!-- Section 3: Commitment (Card List) -->
+<section class="py-section-padding px-margin-desktop max-w-container-max mx-auto" id="commitment">
+<h2 class="font-headline-md text-headline-md text-primary text-center mb-16">⚠️ Hal yang Perlu Kamu Tahu</h2>
+<div class="flex flex-col gap-6 max-w-3xl mx-auto">
+<div class="bg-surface-container-lowest p-6 rounded-[16px] border border-outline-variant flex items-start gap-6">
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary shrink-0 mt-1">
+<span class="material-symbols-outlined">info</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2">Akses Terbatas</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Bot ini gratis, tapi akses dibatasi agar kualitas tetap terjaga. Kamu perlu kontak owner dulu untuk dapat akses.</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-[16px] border border-outline-variant flex items-start gap-6">
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary shrink-0 mt-1">
+<span class="material-symbols-outlined">history</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2">Tidak ada riwayat perhitungan</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Hasil tidak disimpan di server. Screenshot atau copy hasil penting ke notes pribadi kamu.</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-[16px] border border-outline-variant flex items-start gap-6">
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary shrink-0 mt-1">
+<span class="material-symbols-outlined">numbers</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2">Input angka polos</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Masukkan angka tanpa titik/koma (contoh: 100000, bukan 100.000). Bot akan bantu jika format salah.</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-[16px] border border-outline-variant flex items-start gap-6">
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary shrink-0 mt-1">
+<span class="material-symbols-outlined">language</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2">Bahasa Indonesia</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">AI dilatih untuk respon natural dalam Bahasa Indonesia. Cocok untuk pasar lokal.</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-[16px] border border-outline-variant flex items-start gap-6">
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary shrink-0 mt-1">
+<span class="material-symbols-outlined">api</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-2">Limit API AI</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Jika limit Groq API habis, bot otomatis pakai mode kalkulator standar (tetap akurat, hanya gaya bahasa lebih sederhana).</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Komitmen Kami (sebagai penutup) -->
+<section class="py-section-padding px-margin-desktop max-w-container-max mx-auto">
+<div class="bg-surface-container-lowest p-8 rounded-[24px] border border-outline-variant text-center">
+<h2 class="font-headline-md text-headline-md text-primary mb-8">🛡️ Komitmen Kami</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary">lock</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Tidak ada data pribadi yang dikumpulkan</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary">redeem</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Gratis selamanya — tidak ada upgrade berbayar</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary">campaign</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Tidak ada iklan atau promosi terselubung</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary">support_agent</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Support via DM owner jika ada kendala</span>
+</div>
+</div>
+<hr class="my-8 border-outline-variant"/>
+<p class="font-body-lg text-body-lg text-primary font-bold">⚡ Olassistant — Karena keputusan bisnis yang tepat dimulai dari hitungan yang benar.</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">🆓 Gratis. Terbuka. Dibuat dengan ❤️ untuk pembisnis Indonesia.</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-4 italic">Butuh akses? Chat owner sekarang: <a href="https://wa.me/6283890193128" class="text-secondary font-bold hover:underline" target="_blank">Klik di sini</a></p>
+</div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-lowest border-t border-outline-variant w-full py-unit-8 px-margin-desktop mt-section-padding" id="contact">
+<div class="flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto gap-6">
+<div class="font-headline-sm text-headline-sm font-bold text-primary dark:text-inverse-primary">
+                Olassistant
+            </div>
+<nav class="flex gap-6 flex-wrap justify-center">
+<a href="#" class="font-label-md text-label-md text-primary font-bold hover:text-secondary transition-colors duration-200">Kebijakan Privasi</a>
+<a href="#" class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-secondary transition-colors duration-200">Syarat & Ketentuan</a>
+<a href="#" class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-secondary transition-colors duration-200">Dukungan</a>
+<a href="#" class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-secondary transition-colors duration-200">LinkedIn</a>
+<a href="#" class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-secondary transition-colors duration-200">Twitter</a>
+</nav>
+<div class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant">
+                © 2026 Olassistant. All rights reserved.
+            </div>
+</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Flight Tracker Bot - BotStore</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #d1e4ff 0%, #ffffff 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            z-index: 50;
+        }
+        main {
+            flex: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 100px 20px 40px;
+        }
+        .glass {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+        }
+        .info-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(16px);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1), box-shadow 0.35s ease;
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 10px 20px -8px rgba(0,0,0,0.15);
+        }
+        .info-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 30px -12px rgba(59,130,246,0.35), 0 0 0 1px rgba(59,130,246,0.2);
+            border-color: rgba(59,130,246,0.4);
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, #fba315, #f59e0b);
+            color: white;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem;
+            width: 100%;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(251,163,21,0.4);
+        }
+        .pricing-card {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(12px);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            border-left: 4px solid #3b82f6;
+            box-shadow: 0 8px 20px -8px rgba(59,130,246,0.2);
+            border-top: 1px solid rgba(255,255,255,0.2);
+            border-right: 1px solid rgba(255,255,255,0.2);
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            margin-bottom: 0;
+        }
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            border-left-width: 5px;
+            border-left-color: #2563eb;
+            box-shadow: 0 20px 30px -12px rgba(59,130,246,0.35);
+        }
+        .pricing-card.best-seller {
+            border-left: 5px solid #f59e0b;
+            box-shadow: 0 12px 25px -12px rgba(245,158,11,0.4);
+            background: rgba(255,255,255,0.15);
+            transform: scale(1.02);
+        }
+        .pricing-card.best-seller:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-left-color: #fba315;
+            box-shadow: 0 25px 35px -12px rgba(245,158,11,0.5);
+        }
+        .faq-details {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255,255,255,0.25);
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 4px 10px -4px rgba(0,0,0,0.1);
+        }
+        .faq-details:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 20px 25px -12px rgba(0,0,0,0.2), 0 0 0 1px rgba(59,130,246,0.3);
+            border-color: rgba(59,130,246,0.5);
+            background: rgba(255,255,255,0.15);
+        }
+        .faq-details summary {
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            color: #003358;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .faq-details summary::-webkit-details-marker { display: none; }
+        .faq-details summary::after {
+            content: "▼";
+            font-size: 0.8rem;
+            color: #3b82f6;
+            transition: transform 0.3s, color 0.2s;
+        }
+        .faq-details[open] summary::after {
+            transform: rotate(180deg);
+            color: #f59e0b;
+        }
+        .faq-details .faq-answer {
+            padding: 0 1.5rem 1rem 1.5rem;
+            color: #2d3a4a;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+        .benefit-card {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(12px);
+            border-radius: 1.25rem;
+            padding: 1rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.25);
+            box-shadow: 0 6px 12px -6px rgba(0,0,0,0.1);
+        }
+        .benefit-card:hover {
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 20px 25px -12px rgba(59,130,246,0.3), 0 0 0 1px rgba(59,130,246,0.2);
+            border-color: rgba(59,130,246,0.4);
+        }
+        footer {
+            background: rgba(255,255,255,0.05);
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding: 1.5rem;
+            text-align: center;
+            color: #42474f;
+            font-size: 0.875rem;
+        }
+        @media (max-width: 768px) { main { padding: 90px 16px 30px; } }
+        .hero-text { word-break: break-word; }
+        @media (min-width: 768px) { .hero-text { padding-right: 1rem; } }
+        .guarantee-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(16px);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1), box-shadow 0.35s ease;
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 12px 20px -10px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+        .guarantee-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 35px -12px rgba(59,130,246,0.4), 0 0 0 1px rgba(59,130,246,0.2);
+            border-color: rgba(59,130,246,0.5);
+        }
+        .packages-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #003358;
+            margin: 2rem 0 2.5rem 0; /* margin top 2rem, margin bottom 2.5rem untuk jarak */
+            letter-spacing: -0.5px;
+        }
+        ul.space-y-2 li {
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="max-w-[1200px] mx-auto px-6 py-4 flex justify-between items-center">
+            <span class="text-2xl font-bold text-[#003358]">BotStore</span>
+            <div class="hidden md:flex gap-6">
+                <a href="../client-order.html" class="text-[#42474f] hover:text-[#003358]">Pesanan Saya</a>
+                <a href="../index.html" class="text-[#42474f] hover:text-[#003358]">Home</a>
+                <a href="../produk.html" class="text-[#003358] font-semibold">Produk</a>
+                <a href="../faq.html" class="text-[#42474f] hover:text-[#003358]">FAQ</a>
+                <a href="../contact.html" class="text-[#42474f] hover:text-[#003358]">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero section -->
+        <div class="flex flex-col lg:flex-row items-center gap-6 mb-12">
+            <div class="hero-text flex-1">
+                <h1 class="text-3xl md:text-4xl font-bold text-[#003358] mb-3">✈️ Flight Tracker Bot</h1>
+                <p class="text-base md:text-lg text-[#42474f] mb-3 leading-relaxed">
+                    Asisten pribadi pencari tiket pesawat termurah langsung di Telegram. 
+                    Cukup ketik perintah, bot akan menampilkan harga real-time dari Google Flights. 
+                    Hemat waktu & uang, tanpa ribet buka banyak tab.
+                </p>
+                <div class="glass inline-flex items-center gap-2 px-4 py-2 rounded-full">
+                    <span class="text-green-600 text-xl">✓</span>
+                    <span class="text-sm">Garansi 7 Hari Uang Kembali</span>
+                </div>
+            </div>
+            <div class="flex-1 flex justify-center">
+                <div class="relative w-full max-w-sm">
+                    <div class="absolute inset-0 bg-primary/10 rounded-[40px] blur-2xl transform translate-y-8"></div>
+                    <img src="../assets/images/flight-sample.png" alt="Mockup Telegram Bot" class="relative z-10 w-full h-auto rounded-2xl border-4 border-white/40 shadow-2xl">
+                </div>
+            </div>
+        </div>
+
+        <!-- 2 kolom info -->
+        <div class="grid md:grid-cols-2 gap-10 mb-12">
+            <div class="info-card">
+                <h2 class="text-2xl font-bold text-[#003358] mb-3">📌 APA ITU FLIGHT TRACKER BOT?</h2>
+                <p class="text-[#42474f]">Flight Tracker Bot adalah asisten pribadi pencari tiket pesawat yang bisa Anda akses langsung melalui Telegram. Cukup ketik perintah sederhana, bot akan menampilkan harga tiket termurah dari berbagai maskapai dalam hitungan detik — tanpa perlu buka browser, tanpa ribet bandingkan 10 tab.</p>
+                <p class="text-[#42474f] mt-3">Bot ini dirancang untuk traveler cerdas yang ingin hemat waktu, hemat kuota internet, dan mendapatkan informasi harga paling akurat secara real-time dari Google Flights.</p>
+            </div>
+            <div class="info-card">
+                <h2 class="text-2xl font-bold text-[#003358] mb-3">🌍 Cakupan Wilayah</h2>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">✅ 130+ Negara</span>
+                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">✅ 500+ Kota & Bandara</span>
+                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">✅ Domestik & Internasional</span>
+                </div>
+                <p class="text-[#42474f] text-sm">Contoh destinasi: Indonesia (Jakarta, Bali, Surabaya), Asia (Singapore, Bangkok, Tokyo), Eropa (London, Paris), Amerika (New York), Australia (Sydney), dll.</p>
+            </div>
+        </div>
+
+        <!-- Perbandingan -->
+        <div class="grid md:grid-cols-2 gap-6 mb-12">
+            <div class="glass border-l-4 border-red-500">
+                <h3 class="text-xl font-bold text-red-600 flex items-center gap-2">🔍 CARA MANUAL (Tanpa Bot)</h3>
+                <ul class="mt-4 space-y-1 text-[#42474f]">
+                    <li>• Buka browser → Ketik "tiket Jakarta ke Bali"</li>
+                    <li>• Buka 4-5 tab (Traveloka, Tiket.com, Skyscanner, Google Flights)</li>
+                    <li>• Filter manual, bandingkan harga</li>
+                    <li class="font-bold mt-2">⏱️ Total waktu: 20-45 menit per rute</li>
+                    <li class="text-red-500">⚠️ Risiko: Harga berubah, ketinggalan promo</li>
+                </ul>
+            </div>
+            <div class="glass border-l-4 border-green-500">
+                <h3 class="text-xl font-bold text-green-600 flex items-center gap-2">🤖 PAKAI FLIGHT TRACKER BOT</h3>
+                <ul class="mt-4 space-y-1 text-[#42474f]">
+                    <li>• Buka Telegram → Ketik: <code class="bg-white/30 px-2 py-0.5 rounded">/search jakarta bali 2024-12-25</code></li>
+                    <li>• Tunggu 3-5 detik</li>
+                    <li>• Bot tampilkan 3 harga termurah + maskapai + jam + durasi + transit</li>
+                    <li class="font-bold mt-2">⚡ Total waktu: 10 detik per rute</li>
+                    <li class="text-green-500">✅ Data real-time, akurat, bisa cari banyak tanggal</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 💎 PAKET LANGGANAN dengan jarak bawah yang cukup -->
+        <div class="packages-title" style="margin-bottom: 2.5rem;">💎 PAKET LANGGANAN</div>
+
+        <div class="grid md:grid-cols-3 gap-6 mb-12">
+            <!-- STARTER -->
+            <div class="pricing-card">
+                <h3 class="text-2xl font-bold text-[#003358]">🟢 STARTER</h3>
+                <p class="text-lg font-bold mt-2">Rp 75.000 <span class="text-sm font-normal text-gray-600">/ 30 hari</span></p>
+                <ul class="mt-4 space-y-2 text-gray-700 text-sm">
+                    <li>• 100x pencarian tiket</li>
+                    <li>• Akses 130+ negara & 500+ kota</li>
+                    <li>• Hasil real-time Google Flights</li>
+                    <li>• Support via Telegram</li>
+                    <li class="text-blue-600 mt-2">💡 Cocok: Traveler pribadi</li>
+                </ul>
+                <button onclick="openCheckout(75000, 'Flight Tracker Bot - Paket STARTER')" class="btn-gold">Beli Sekarang</button>
+            </div>
+            <!-- PRO (Best Seller) -->
+            <div class="pricing-card best-seller relative">
+                <div class="absolute -top-3 right-4 bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-md">⭐ BEST SELLER</div>
+                <h3 class="text-2xl font-bold text-[#003358]">🔵 PRO</h3>
+                <p class="text-lg font-bold mt-2">Rp 150.000 <span class="text-sm font-normal text-gray-600">/ 30 hari</span></p>
+                <ul class="mt-4 space-y-2 text-gray-700 text-sm">
+                    <li>• 500x pencarian tiket</li>
+                    <li>• Semua fitur Starter</li>
+                    <li>• 🔔 Price Alert</li>
+                    <li>• 📍 Pantau Harga (track)</li>
+                    <li>• Prioritas antrian</li>
+                    <li class="text-blue-600 mt-2">💡 Cocok: Agen travel mikro</li>
+                </ul>
+                <button onclick="openCheckout(150000, 'Flight Tracker Bot - Paket PRO')" class="btn-gold">Beli Sekarang</button>
+            </div>
+            <!-- BUSINESS -->
+            <div class="pricing-card">
+                <h3 class="text-2xl font-bold text-[#003358]">🟣 BUSINESS</h3>
+                <p class="text-lg font-bold mt-2">Rp 350.000 <span class="text-sm font-normal text-gray-600">/ 30 hari</span></p>
+                <ul class="mt-4 space-y-2 text-gray-700 text-sm">
+                    <li>• UNLIMITED pencarian</li>
+                    <li>• Semua fitur Pro</li>
+                    <li>• Multi-akun (3 ID Telegram)</li>
+                    <li>• Dedicated support</li>
+                    <li class="text-blue-600 mt-2">💡 Cocok: Travel agent, korporat</li>
+                </ul>
+                <button onclick="openCheckout(350000, 'Flight Tracker Bot - Paket BUSINESS')" class="btn-gold">Beli Sekarang</button>
+            </div>
+        </div>
+        <p class="text-center text-[#42474f] text-sm -mt-8 mb-12">*Masa aktif 30 hari sejak aktivasi. Kuota tidak hangus sebelum expired.</p>
+
+        <!-- Keuntungan -->
+        <div class="mb-12">
+            <h2 class="text-2xl font-bold text-[#003358] text-center mb-6">✅ Keuntungan Menggunakan Bot Ini</h2>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                <div class="benefit-card"><span class="text-3xl block mb-2">⏱️</span><p class="font-bold text-[#003358]">HEMAT WAKTU</p><p class="text-xs text-gray-700">30 menit → 10 detik</p></div>
+                <div class="benefit-card"><span class="text-3xl block mb-2">💰</span><p class="font-bold text-[#003358]">HEMAT UANG</p><p class="text-xs text-gray-700">Selisih Rp 200-500k/tiket</p></div>
+                <div class="benefit-card"><span class="text-3xl block mb-2">📊</span><p class="font-bold text-[#003358]">AKURASI DATA</p><p class="text-xs text-gray-700">Real-time</p></div>
+                <div class="benefit-card"><span class="text-3xl block mb-2">📱</span><p class="font-bold text-[#003358]">ZERO INSTALL</p><p class="text-xs text-gray-700">Cukup Telegram</p></div>
+                <div class="benefit-card"><span class="text-3xl block mb-2">🔒</span><p class="font-bold text-[#003358]">PRIVASI TERJAGA</p><p class="text-xs text-gray-700">Hanya Telegram ID</p></div>
+            </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="mb-12">
+            <h2 class="text-2xl font-bold text-[#003358] text-center mb-6">❓ Pertanyaan Yang Sering Ditanyakan</h2>
+            <div class="faq-container">
+                <details class="faq-details"><summary>Q: Apakah bot ini resmi dari Google?</summary><div class="faq-answer"><p>A: Tidak. Bot ini mengambil data publik dari Google Flights. Proses booking di website maskapai.</p></div></details>
+                <details class="faq-details"><summary>Q: Harga di bot berbeda dengan website?</summary><div class="faq-answer"><p>A: Harga real-time, bisa berubah cepat. Segera booking.</p></div></details>
+                <details class="faq-details"><summary>Q: Bisa round trip?</summary><div class="faq-answer"><p>A: Saat ini one-way, untuk round trip lakukan 2x pencarian.</p></div></details>
+                <details class="faq-details"><summary>Q: Kuota habis sebelum 30 hari?</summary><div class="faq-answer"><p>A: Akses terkunci, upgrade via website.</p></div></details>
+                <details class="faq-details"><summary>Q: Bisa batalkan langganan?</summary><div class="faq-answer"><p>A: Hanya 7 hari pertama jika ada kendala teknis.</p></div></details>
+            </div>
+        </div>
+
+        <!-- Garansi & Support -->
+        <div class="guarantee-card">
+            <h2 class="text-xl font-bold text-[#003358]">🛡️ Garansi & Support</h2>
+            <ul class="mt-4 text-[#42474f] space-y-2">
+                <li>✅ Garansi 7 hari: uang kembali 100% jika bot tidak berfungsi.</li>
+                <li>✅ Support via Telegram: admin siap membantu.</li>
+                <li>✅ Update berkala: fitur baru otomatis tersedia.</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer>
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+            <span class="font-bold text-[#003358]">BotStore</span>
+            <div class="flex gap-6 text-sm">
+                <a href="#">Kebijakan Privasi</a>
+                <a href="#">Syarat & Ketentuan</a>
+                <a href="#">Kontak</a>
+            </div>
+            <span>© 2026 BotStore. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <!-- Modal checkout dan QRIS -->
+    <div id="checkoutModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; justify-content:center; align-items:center;">
+        <div style="background: linear-gradient(135deg, #111b33, #1a1a2e); padding:35px; border-radius:20px; max-width:450px; width:90%; color:#fff;">
+            <h3 style="margin:0 0 20px 0; text-align:center;">Checkout</h3>
+            <input type="text" id="custName" placeholder="Nama Lengkap" style="width:100%; padding:14px; margin-bottom:15px; background:rgba(255,255,255,0.05); border-radius:10px; color:#fff;">
+            <input type="text" id="custWA" placeholder="Nomor WhatsApp (08xx...)" style="width:100%; padding:14px; margin-bottom:15px; background:rgba(255,255,255,0.05); border-radius:10px; color:#fff;">
+            <select id="paymentMethod" style="width:100%; padding:14px; margin-bottom:20px; background:rgba(255,255,255,0.05); border-radius:10px; color:#fff;">
+                <option value="" selected disabled>-- Pilih Pembayaran --</option>
+                <option value="QRIS">QRIS (Scan QR Code)</option>
+                <option value="BRI">Transfer BRI</option>
+            </select>
+            <button onclick="submitManualOrder()" style="width:100%; padding:16px; background:linear-gradient(135deg, #3b82f6, #06b6d4); border:none; border-radius:10px; font-weight:700; cursor:pointer;">Lanjutkan Pembayaran</button>
+            <button onclick="closeCheckout()" style="width:100%; padding:12px; margin-top:10px; background:transparent; color:#94a3b8; border:1px solid rgba(255,255,255,0.2); border-radius:10px; cursor:pointer;">Batal</button>
+        </div>
+    </div>
+    <div id="qrisModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; justify-content:center; align-items:center;">
+        <div style="background: linear-gradient(145deg, #1e293b, #0f172a); border:1px solid rgba(16,185,129,0.4); border-radius:24px; max-width:340px; width:85%; padding:20px; text-align:center;">
+            <div style="font-size:2rem;">📱</div><h3 style="color:#10b981;">Scan QRIS</h3>
+            <img src="../assets/images/qris-code.png" alt="QRIS" style="width:180px; margin:10px auto; border-radius:8px;">
+            <div><p>Total</p><p style="font-size:1.4rem; font-weight:800; color:#10b981;" id="qrisAmount">Rp 0</p></div>
+            <button onclick="confirmQRISPayment()" style="background:#10b981; width:100%; padding:10px; border-radius:40px; color:#fff; margin-bottom:8px;">✅ Saya Sudah Bayar</button>
+            <button onclick="closeQRISModal()" style="background:transparent; border:1px solid #475569; width:100%; padding:8px; border-radius:40px; color:#94a3b8;">Tutup</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // Hanya SATU deklarasi supabase, tidak boleh double
+        const SUPABASE_URL = 'https://gizgdcgidpbathnzgdqm.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdpemdkY2dpZHBiYXRobnpnZHFtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk2NDg4MDIsImV4cCI6MjA5NTIyNDgwMn0.a2x0Sa2QOsVYTkFs3RFVS4v-bcXiEpHx6CGtDB0Joa8';
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        
+        let currentAmount = 0;
+        let currentProduct = '';
+
+        // Fungsi global untuk tombol
+        window.openCheckout = function(amount, product) {
+            console.log('openCheckout dipanggil', amount, product);
+            currentAmount = amount;
+            currentProduct = product;
+            const modal = document.getElementById('checkoutModal');
+            if (modal) modal.style.display = 'flex';
+        };
+
+        window.closeCheckout = function() {
+            const modal = document.getElementById('checkoutModal');
+            if (modal) modal.style.display = 'none';
+        };
+
+        window.submitManualOrder = async function() {
+            const name = document.getElementById('custName').value.trim();
+            const wa = document.getElementById('custWA').value.trim();
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            if (!name || !wa) { alert('Nama dan WA wajib diisi!'); return; }
+            if (!wa.match(/^08[0-9]{8,11}$/)) { alert('Format WA salah! Contoh: 08123456789'); return; }
+            if (!paymentMethod) { alert('Pilih metode pembayaran!'); return; }
+            const ref = 'ORD-' + Date.now() + '-' + Math.random().toString(36).substr(2,4);
+            const { error } = await supabaseClient.from('orders_manual').insert([{
+                ref, customer_name: name, customer_wa: wa, product: currentProduct,
+                amount: currentAmount, payment_method: paymentMethod, status: 'PENDING',
+                created_at: new Date().toISOString(), updated_at: new Date().toISOString()
+            }]);
+            if (error) { alert('Gagal menyimpan pesanan: ' + error.message); return; }
+            closeCheckout();
+            if (paymentMethod === 'QRIS') {
+                document.getElementById('qrisAmount').innerText = 'Rp ' + currentAmount.toLocaleString('id-ID');
+                document.getElementById('qrisModal').style.display = 'flex';
+            } else {
+                alert(`Pesanan berhasil! Transfer ke BRI: 1234-5678-9012 a.n. BOTSTORE OFFICIAL - Nominal: Rp ${currentAmount.toLocaleString('id-ID')} - Kode: ${ref}`);
+            }
+        };
+
+        window.closeQRISModal = function() {
+            document.getElementById('qrisModal').style.display = 'none';
+        };
+
+        window.confirmQRISPayment = function() {
+            alert('Pembayaran akan diverifikasi maksimal 1x24 jam. Akses bot akan dikirim via WA.');
+            closeQRISModal();
+        };
+
+        window.onclick = function(e) {
+            if (e.target === document.getElementById('checkoutModal')) closeCheckout();
+            if (e.target === document.getElementById('qrisModal')) closeQRISModal();
+        };
+    </script>
+</body>
+</html>

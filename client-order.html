@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cek Status Pesanan - BotStore</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .client-wrapper { max-width: 800px; margin: 140px auto 60px; padding: 0 20px; }
+        .search-card { background: rgba(255,255,255,0.05); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 30px; text-align: center; margin-bottom: 30px; }
+        .search-card input { width: 70%; padding: 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); border-radius: 50px; color: #fff; margin-right: 10px; }
+        .search-card button { padding: 14px 28px; background: #3b82f6; border: none; border-radius: 50px; color: #fff; font-weight: 700; cursor: pointer; }
+        .order-card { background: rgba(255,255,255,0.05); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 20px; margin-bottom: 20px; }
+        .status-badge { display: inline-block; padding: 4px 12px; border-radius: 30px; font-size: 0.75rem; font-weight: 700; }
+        .status-success { background: #10b981; color: #fff; }
+        .status-pending { background: #f59e0b; color: #fff; }
+        .status-rejected { background: #ef4444; color: #fff; }
+        .info-text { color: #94a3b8; margin-top: 20px; text-align: center; }
+        .access-link { background: #f59e0b; display: inline-block; padding: 10px 20px; border-radius: 40px; color: #fff; text-decoration: none; }
+        .description-text { background: rgba(0,0,0,0.3); padding: 8px 12px; border-radius: 12px; margin-top: 10px; font-size: 0.85rem; color: #cbd5e1; }
+    </style>
+</head>
+<body>
+    <div class="liquid-bg"><div class="blob blob-1"></div><div class="blob blob-2"></div></div>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand"><span class="logo-text">BotStore</span></div>
+            <div class="nav-links">
+			    <a href="client-order.html" class="nav-link active">Pesanan Saya</a>
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="produk.html" class="nav-link">Produk</a>
+                <a href="faq.html" class="nav-link">FAQ</a>
+                <a href="contact.html" class="nav-link">Kontak</a>
+            </div>
+        </div>
+    </nav>
+    <div id="page-wrapper">
+        <div class="client-wrapper">
+            <h2>🔍 Cek Status Pesanan</h2>
+            <p class="info-text">Masukkan nomor WhatsApp yang kamu gunakan saat checkout.</p>
+            <div class="search-card">
+                <input type="text" id="waInput" placeholder="Contoh: 08123456789">
+                <button id="cekBtn">Cek Pesanan</button>
+            </div>
+            <div id="orderResult"></div>
+            <div class="info-text">Butuh bantuan? <a href="https://wa.me/6283890193128" style="color:#3b82f6;">Hubungi Admin</a></div>
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 BotStore. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        (function() {
+            const SUPABASE_URL = 'https://gizgdcgidpbathnzgdqm.supabase.co';
+            const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdpemdkY2dpZHBiYXRobnpnZHFtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk2NDg4MDIsImV4cCI6MjA5NTIyNDgwMn0.a2x0Sa2QOsVYTkFs3RFVS4v-bcXiEpHx6CGtDB0Joa8';
+            const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+            async function searchOrder() {
+                const waInput = document.getElementById('waInput');
+                const wa = waInput ? waInput.value.trim() : '';
+                const resultDiv = document.getElementById('orderResult');
+                if (!resultDiv) return;
+
+                if (!wa) {
+                    resultDiv.innerHTML = '<div class="order-card" style="text-align:center;">❌ Masukkan nomor WhatsApp terlebih dahulu.</div>';
+                    return;
+                }
+                if (!wa.match(/^08[0-9]{8,11}$/)) {
+                    resultDiv.innerHTML = '<div class="order-card" style="text-align:center;">⚠️ Format nomor WA salah. Contoh: 08123456789</div>';
+                    return;
+                }
+
+                resultDiv.innerHTML = '<div class="order-card" style="text-align:center;">⏳ Memuat data...</div>';
+
+                try {
+                    const { data, error } = await supabase
+                        .from('orders_manual')
+                        .select('*')
+                        .eq('customer_wa', wa)
+                        .order('created_at', { ascending: false });
+
+                    if (error) throw error;
+
+                    if (!data || data.length === 0) {
+                        resultDiv.innerHTML = '<div class="order-card" style="text-align:center;">😕 Tidak ada pesanan dengan nomor WhatsApp tersebut.</div>';
+                        return;
+                    }
+
+                    let html = '';
+                    data.forEach(order => {
+                        let statusClass = '', statusText = '';
+                        if (order.status === 'SUCCESS') {
+                            statusClass = 'status-success';
+                            statusText = '✅ SUCCESS (Lunas & Aktif)';
+                        } else if (order.status === 'PENDING') {
+                            statusClass = 'status-pending';
+                            statusText = '⏳ PENDING (Menunggu Verifikasi)';
+                        } else {
+                            statusClass = 'status-rejected';
+                            statusText = '❌ DITOLAK';
+                        }
+
+                        html += `
+                            <div class="order-card">
+                                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+                                    <strong style="font-size:1.1rem;">📦 ${order.product}</strong>
+                                    <span class="status-badge ${statusClass}">${statusText}</span>
+                                </div>
+                                <div style="color:#94a3b8; font-size:0.85rem; margin-bottom:8px;">
+                                    Tanggal: ${new Date(order.created_at).toLocaleString('id-ID')}<br>
+                                    Total: Rp ${order.amount.toLocaleString('id-ID')}<br>
+                                    Metode: ${order.payment_method}
+                                </div>
+                        `;
+
+                        // Tampilkan deskripsi (access_description) jika ada
+                        if (order.access_description && order.access_description.trim() !== '') {
+                            html += `<div class="description-text">📝 Catatan: ${order.access_description}</div>`;
+                        }
+
+                        if (order.status === 'PENDING') {
+                            html += `<div style="margin-top:12px;">
+                                        <a href="https://wa.me/6283890193128?text=Konfirmasi%20Pembayaran%20Order%20${order.ref}" class="access-link">💬 Konfirmasi ke Admin</a>
+                                     </div>`;
+                        }
+                        html += `</div>`;
+                    });
+                    resultDiv.innerHTML = html;
+                } catch (err) {
+                    console.error(err);
+                    resultDiv.innerHTML = '<div class="order-card" style="text-align:center;">❌ Terjadi kesalahan. Coba lagi nanti.</div>';
+                }
+            }
+
+            const btn = document.getElementById('cekBtn');
+            if (btn) {
+                btn.addEventListener('click', searchOrder);
+            }
+        })();
+    </script>
+</body>
+</html>
