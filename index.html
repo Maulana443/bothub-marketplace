@@ -4,8 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BotStore - Marketplace Bot & Automation</title>
-    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- ✨ PERBAIKAN 1: Preconnect ke Google Fonts (mempercepat DNS + koneksi) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- ✨ PERBAIKAN 2: Google Fonts dengan display=swap (teks tetap tampil walau font belum siap) -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS external (tetap di sini karena critical untuk styling awal) -->
+    <link rel="stylesheet" href="css/style.css">
+    
     <style>
         :root {
             --bg-deep: #0f172a;
@@ -197,6 +206,7 @@
         </footer>
     </div>
 
-    <script src="js/main.js"></script>
+    <!-- ✨ PERBAIKAN 3: Menambahkan defer agar JS tidak memblokir rendering halaman -->
+    <script defer src="js/main.js"></script>
 </body>
 </html>
